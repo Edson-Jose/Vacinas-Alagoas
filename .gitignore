@@ -1,0 +1,32 @@
+
+# Dependências do Node.js
+node_modules/
+
+# Variáveis de ambiente e credenciais
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+logs/
+
+# Resultados de testes
+coverage/
+
+# Backups do banco de dados
+*.dump
+*.backup
+*.sql.gz
+
+# Backups dos arquivos
+*.bak
+backup_*/
+
+# Pacotes temporários
+_pacote_admin/
+*.zip
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db

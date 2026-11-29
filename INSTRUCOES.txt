@@ -1,0 +1,21 @@
+VACINA ALAGOAS - ETAPA ADM 6: INTERFACE DE CRUD DE VACINAS
+
+O pacote contem apenas arquivos da interface (public/admin) e um teste novo.
+Nao modifica src/app.js, backend, schema.sql nem registros do banco.
+
+1) Pare o servidor com Ctrl+C.
+2) Faca backup da pasta public/admin antes da instalacao.
+3) Extraia o ZIP para a raiz do projeto (onde esta package.json).
+4) Execute: node --check .\public\admin\admin.js
+5) Execute: npm.cmd test
+6) Inicie: npm.cmd run dev
+7) Visite http://localhost:3000/admin e entre com sua conta.
+
+TESTE PRATICO:
+- Clique Nova vacina e cadastre um nome ficticio exclusivo (ex.: Vacina de Teste do Sistema).
+- Edite o nome ou descricao, salve e confira a alteracao na tabela.
+- Exclua o registro ficticio criado.
+- Confira no DBeaver: SELECT id,name,description FROM public.vaccines ORDER BY id;
+
+ATENCAO: cadastrar no catalogo NAO significa disponibilidade em unidade de saude.
+Os vinculos entre vacinas e unidades serao tratados em outra etapa.

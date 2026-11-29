@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Acesso administrativo ao sistema Vacina Alagoas.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Administração | Vacina Alagoas</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script src="/admin/admin.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#principal">Ir para o conteúdo</a>
+
+  <header class="topbar">
+    <div class="container topbar-content">
+      <a class="brand" href="/" aria-label="Vacina Alagoas - página pública">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>Vacina <strong>Alagoas</strong></span>
+      </a>
+      <nav aria-label="Links de navegação" class="header-links">
+        <a href="/">Site público</a>
+        <a href="/api-docs/">API Docs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="principal" class="container main-content">
+    <section id="login-screen" class="login-layout" aria-labelledby="login-title">
+      <div class="intro-panel">
+        <span class="eyebrow">ÁREA RESTRITA</span>
+        <h1>Gestão segura das informações de vacinação.</h1>
+        <p>Este acesso é reservado aos responsáveis autorizados pelo sistema Vacina Alagoas.</p>
+        <div class="intro-note">
+          <span class="note-icon" aria-hidden="true">✓</span>
+          <span>Os dados são armazenados no PostgreSQL. O DBeaver continua disponível para administração técnica.</span>
+        </div>
+      </div>
+
+      <div class="login-card">
+        <span class="section-kicker">PAINEL ADMINISTRATIVO</span>
+        <h2 id="login-title">Entrar na sua conta</h2>
+        <p class="helper-text">Informe o usuário e a senha cadastrados anteriormente.</p>
+
+        <form id="login-form" autocomplete="on">
+          <label for="username">Usuário</label>
+          <input id="username" name="username" type="text" minlength="3" maxlength="50"
+            autocomplete="username" required placeholder="Seu usuário administrativo">
+
+          <label for="password">Senha</label>
+          <input id="password" name="password" type="password" maxlength="128"
+            autocomplete="current-password" required placeholder="Sua senha">
+
+          <button id="login-button" class="primary-button" type="submit">Entrar no painel</button>
+          <p id="login-message" class="feedback" role="alert" hidden></p>
+        </form>
+        <p class="privacy-note">Não compartilhe sua senha. O sistema utiliza uma sessão protegida por cookie HttpOnly.</p>
+      </div>
+    </section>
+
+    <section id="dashboard-screen" class="dashboard" aria-labelledby="dashboard-title" hidden>
+      <div class="dashboard-header">
+        <div>
+          <span class="section-kicker">PAINEL ADMINISTRATIVO</span>
+          <h1 id="dashboard-title">Visão geral</h1>
+          <p class="helper-text">Bem-vindo, <strong id="admin-username"></strong>. Estas informações vêm da API do projeto.</p>
+        </div>
+        <button type="button" id="logout-button" class="outline-button">Sair da conta</button>
+      </div>
+
+      <div class="stats-grid" aria-label="Indicadores cadastrados">
+        <article class="stat-card">
+          <span>Municípios cadastrados</span>
+          <strong id="cities-total">—</strong>
+        </article>
+        <article class="stat-card">
+          <span>Unidades cadastradas</span>
+          <strong id="points-total">—</strong>
+        </article>
+        <article class="stat-card">
+          <span>Tipos de vacinas vinculados a unidades</span>
+          <strong id="vaccines-total">—</strong>
+        </article>
+        <article class="stat-card">
+          <span>Vacinas cadastradas no catálogo</span>
+          <strong id="catalog-total">—</strong>
+        </article>
+      </div>
+
+      <div class="dashboard-grid">
+        <section class="content-card" aria-labelledby="city-summary-title">
+          <div class="card-heading">
+            <div>
+              <h2 id="city-summary-title">Pontos por município</h2>
+              <p>Quantidades consultadas em tempo de execução.</p>
+            </div>
+            <button type="button" id="refresh-button" class="outline-button small-button">Atualizar</button>
+          </div>
+          <p id="dashboard-message" class="feedback" role="status" aria-live="polite">Carregando informações...</p>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th scope="col">Município</th><th scope="col">Unidades</th></tr>
+              </thead>
+              <tbody id="city-summary-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <aside class="content-card next-card" aria-labelledby="next-title">
+          <span class="section-kicker">GESTÃO DO CATÁLOGO</span>
+          <h2 id="next-title">Vacinas cadastradas</h2>
+          <p>Cadastre os nomes e as descrições das vacinas que serão utilizadas no projeto.</p>
+          <p class="small-note"><strong>Atenção:</strong> cadastrar uma vacina não confirma que ela está disponível em alguma unidade. O vínculo com pontos de vacinação exige fonte verificável e data de conferência.</p>
+          <a href="/api-docs/" class="text-link">Consultar documentação da API</a>
+        </aside>
+      </div>
+
+      <section class="content-card vaccine-section" aria-labelledby="vaccine-title">
+        <div class="card-heading vaccine-heading">
+          <div>
+            <span class="section-kicker">CADASTRO E GERENCIAMENTO</span>
+            <h2 id="vaccine-title">Gerenciar vacinas</h2>
+            <p>Adicione, consulte, edite e exclua vacinas cadastradas no PostgreSQL.</p>
+          </div>
+          <button type="button" id="new-vaccine-button" class="primary-button action-button">+ Nova vacina</button>
+        </div>
+
+        <div id="vaccine-form-panel" class="vaccine-form-panel" hidden>
+          <h3 id="vaccine-form-title">Cadastrar vacina</h3>
+          <form id="vaccine-form">
+            <div class="form-field">
+              <label for="vaccine-name">Nome da vacina <span aria-hidden="true">*</span></label>
+              <input id="vaccine-name" name="name" type="text" required minlength="2" maxlength="100"
+                placeholder="Ex.: Nome da vacina" autocomplete="off">
+            </div>
+            <div class="form-field">
+              <label for="vaccine-description">Descrição (opcional)</label>
+              <textarea id="vaccine-description" name="description" rows="3" maxlength="1000"
+                placeholder="Informações gerais sobre a vacina"></textarea>
+              <span class="field-note">A descrição não deve afirmar disponibilidade ou estoque em tempo real.</span>
+            </div>
+            <div class="form-actions">
+              <button id="vaccine-save-button" type="submit" class="primary-button action-button">Salvar vacina</button>
+              <button id="vaccine-cancel-button" type="button" class="outline-button">Cancelar</button>
+            </div>
+          </form>
+        </div>
+        <p id="vaccine-action-message" class="feedback" role="status" aria-live="polite" hidden></p>
+
+        <div class="vaccine-toolbar">
+          <div class="search-field">
+            <label for="vaccine-search">Buscar no catálogo</label>
+            <input id="vaccine-search" type="search" placeholder="Filtrar por nome ou descrição" autocomplete="off">
+          </div>
+          <button id="refresh-vaccines-button" type="button" class="outline-button small-button">Atualizar lista</button>
+        </div>
+        <p id="vaccine-list-message" class="feedback" role="status" aria-live="polite" hidden></p>
+        <div class="table-scroll">
+          <table aria-label="Vacinas cadastradas">
+            <thead>
+              <tr>
+                <th scope="col">Nome</th>
+                <th scope="col">Descrição</th>
+                <th scope="col">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="vaccine-table-body"></tbody>
+          </table>
+        </div>
+        <p class="small-note">A exclusão é bloqueada quando a vacina já possui vínculos com pontos de vacinação. Os dados aqui representam o catálogo, não o estoque das unidades.</p>
+      </section>
+
+      <section class="content-card vaccine-section" aria-labelledby="links-title" id="links-section">
+        <div class="card-heading vaccine-heading">
+          <div>
+            <span class="section-kicker">UNIDADES E IMUNIZANTES</span>
+            <h2 id="links-title">Vincular vacinas aos pontos de vacinação</h2>
+            <p>Registre a fonte documental e a data de conferência antes de associar uma vacina a uma unidade.</p>
+          </div>
+          <button type="button" id="new-link-button" class="primary-button action-button">+ Novo vínculo</button>
+        </div>
+        <p class="small-note"><strong>Importante:</strong> um vínculo documenta uma informação cadastrada, não confirma doses disponíveis agora. Confira se a fonte cita especificamente a vacina e a unidade selecionadas.</p>
+        <div id="link-form-panel" class="vaccine-form-panel" hidden>
+          <h3 id="link-form-title">Cadastrar vínculo</h3>
+          <form id="link-form">
+            <div class="link-form-grid">
+              <div class="form-field">
+                <label for="link-city">Município *</label>
+                <select id="link-city" required><option value="">Selecione o município</option></select>
+              </div>
+              <div class="form-field">
+                <label for="link-point">Unidade de saúde *</label>
+                <select id="link-point" required><option value="">Selecione a unidade</option></select>
+              </div>
+              <div class="form-field">
+                <label for="link-vaccine">Vacina cadastrada *</label>
+                <select id="link-vaccine" required><option value="">Selecione a vacina</option></select>
+              </div>
+              <div class="form-field">
+                <label for="link-verified-at">Data da conferência *</label>
+                <input id="link-verified-at" type="date" required>
+              </div>
+              <div class="form-field link-url-field">
+                <label for="link-source-url">URL da fonte documental (HTTPS) *</label>
+                <input id="link-source-url" type="url" placeholder="https://site-oficial.exemplo/..." required maxlength="500" pattern="https://.*">
+                <span class="field-note">A fonte precisa comprovar a associação informada. Não registre como estoque atual.</span>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" id="link-save-button" class="primary-button action-button">Salvar vínculo</button>
+              <button type="button" id="link-cancel-button" class="outline-button">Cancelar</button>
+            </div>
+          </form>
+        </div>
+        <p id="link-action-message" class="feedback" role="status" aria-live="polite" hidden></p>
+        <div class="vaccine-toolbar">
+          <div class="search-field">
+            <label for="link-search">Filtrar vínculos</label>
+            <input id="link-search" type="search" placeholder="Cidade, unidade ou vacina" autocomplete="off">
+          </div>
+          <button type="button" id="refresh-links-button" class="outline-button small-button">Atualizar vínculos</button>
+        </div>
+        <p id="link-list-message" class="feedback" role="status" aria-live="polite" hidden></p>
+        <div class="table-scroll">
+          <table aria-label="Vacinas vinculadas às unidades de saúde">
+            <thead>
+              <tr>
+                <th scope="col">Município / Unidade</th>
+                <th scope="col">Vacina</th>
+                <th scope="col">Conferência e fonte</th>
+                <th scope="col">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="link-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">Vacina Alagoas · Projeto Integrador IV–B · Ambiente administrativo local</div>
+  </footer>
+</body>
+</html>

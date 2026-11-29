@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <meta name="description"
+        content="Consulte municipios e pontos de vacinacao cadastrados em Alagoas.">
+
+  <title>Vacina Alagoas | Consulta de Vacinação</title>
+
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/app.js" defer></script>
+</head>
+
+<body>
+
+  <a class="skip-link" href="#conteudo">
+    Pular para o conteúdo
+  </a>
+
+  <!-- CABECALHO -->
+  <header class="site-header">
+    <div class="container header-content">
+
+      <a href="/" class="brand" aria-label="Vacina Alagoas - Início">
+        <span class="brand-symbol" aria-hidden="true">+</span>
+        <span>Vacina <strong>Alagoas</strong></span>
+      </a>
+
+      <nav aria-label="Navegação principal">
+        <a href="#consulta">Consultar</a>
+        <a href="#sobre">Sobre</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- APRESENTACAO -->
+    <section class="hero">
+      <div class="container hero-content">
+
+        <div class="hero-text">
+          <span class="eyebrow">SAÚDE E INFORMAÇÃO</span>
+
+          <h1>
+            Encontre pontos de
+            <span>vacinação em Alagoas.</span>
+          </h1>
+
+          <p>
+            Consulte municípios e conheça os pontos de
+            vacinação cadastrados no sistema.
+            Informações organizadas em um só lugar.
+          </p>
+
+          <a class="primary-button" href="#consulta">
+            Consultar municípios
+            <span aria-hidden="true">→</span>
+          </a>
+
+          <div class="hero-stat">
+            <strong id="city-count">—</strong>
+            <span>municípios cadastrados</span>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-circle">
+            <div class="visual-icon">+</div>
+            <span>Vacinação e cuidado</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONSULTA -->
+    <section
+      class="consult-section"
+      id="consulta"
+      aria-labelledby="consult-title"
+    >
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="section-kicker">CONSULTA PÚBLICA</span>
+
+          <h2 id="consult-title">
+            Consulte os pontos de vacinação
+          </h2>
+
+          <p>
+            Selecione seu município para visualizar as
+            informações cadastradas.
+          </p>
+        </div>
+
+        <div class="consult-grid">
+
+          <!-- MUNICIPIOS -->
+          <section
+            class="panel"
+            aria-labelledby="cities-title"
+          >
+            <div class="panel-heading">
+              <span class="step-number">01</span>
+
+              <div>
+                <h3 id="cities-title">Escolha uma cidade</h3>
+                <p>Pesquise pelo nome do município.</p>
+              </div>
+            </div>
+
+            <label for="city-search">
+              Pesquisar município
+            </label>
+
+            <input
+              type="search"
+              id="city-search"
+              placeholder="Ex.: Maceió, Arapiraca..."
+              autocomplete="off"
+            >
+
+            <div class="result-heading">
+              <strong>Municípios disponíveis</strong>
+              <span id="city-list-count"></span>
+            </div>
+
+            <p
+              id="city-status"
+              class="notice"
+              role="status"
+              aria-live="polite"
+            >
+              Carregando municípios...
+            </p>
+
+            <div
+              id="city-list"
+              class="city-list"
+              aria-label="Lista de municípios"
+            ></div>
+          </section>
+
+          <!-- PONTOS DE VACINACAO -->
+          <section
+            class="panel"
+            aria-labelledby="points-title"
+          >
+            <div class="panel-heading">
+              <span class="step-number">02</span>
+
+              <div>
+                <h3 id="points-title">Pontos de vacinação</h3>
+                <p>Confira os locais cadastrados.</p>
+              </div>
+            </div>
+
+            <label for="point-search">
+              Pesquisar unidade ou bairro
+            </label>
+
+            <input
+              type="search"
+              id="point-search"
+              placeholder="Nome da unidade ou bairro..."
+              autocomplete="off"
+              disabled
+            >
+
+            <div class="result-heading">
+              <strong id="selected-city">
+                Selecione uma cidade
+              </strong>
+
+              <span id="points-count"></span>
+            </div>
+
+            <p
+              id="points-status"
+              class="notice"
+              role="status"
+              aria-live="polite"
+            >
+              Escolha um município para consultar
+              seus pontos de vacinação.
+            </p>
+
+            <div
+              id="points-list"
+              class="points-list"
+              aria-label="Pontos de vacinação encontrados"
+            ></div>
+
+          </section>
+
+        </div>
+
+        <p class="data-warning">
+          Atenção: as informações apresentadas são provenientes
+          dos registros cadastrados na API. A disponibilidade
+          de vacinas e os horários podem sofrer alterações.
+          Confirme os detalhes com a unidade de saúde.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- SOBRE O PROJETO -->
+    <section
+      id="sobre"
+      class="about-section"
+      aria-labelledby="about-title"
+    >
+      <div class="container about-content">
+
+        <div>
+          <span class="section-kicker">SOBRE O PROJETO</span>
+
+          <h2 id="about-title">
+            Tecnologia a serviço da informação
+          </h2>
+
+          <p>
+            O Vacina Alagoas é um projeto acadêmico
+            desenvolvido para a disciplina de
+            Arquitetura de Sistemas e Integração de Aplicações.
+          </p>
+
+          <p>
+            A solução utiliza uma API REST desenvolvida
+            com Node.js e Express, integrada ao banco de dados
+            PostgreSQL.
+          </p>
+        </div>
+
+        <div class="about-card">
+          <span class="about-icon" aria-hidden="true">+</span>
+
+          <h3>Informações organizadas</h3>
+
+          <p>
+            Municípios, pontos de vacinação e vacinas
+            são armazenados de maneira relacional,
+            permitindo futuras ampliações.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <span>Vacina Alagoas</span>
+      <span>Projeto Integrador IV – B • Uso acadêmico</span>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,15 @@
+VACINA ALAGOAS — ETAPA ADM 7 — VINCULOS VACINA/UNIDADE
+
+1. EXECUTE apenas as consultas de VERIFICAR_ESTRUTURA_VINCULOS.sql no DBeaver.
+2. Confira a estrutura da tabela vaccination_point_vaccines. O pacote espera
+   as colunas vaccination_point_id, vaccine_id, source_url e verified_at.
+   Se a estrutura for diferente, NAO instale: informe o resultado para adaptar.
+3. Faca backup do src/app.js e da pasta public/admin no Windows.
+4. Extraia o ZIP na raiz C:\Users\edson\Documents\projeto-vacinacao com -Force.
+5. Rode node --check e npm.cmd test. Esperados: 69 testes / 8 suites
+   (50 existentes + 16 backend + 3 de interface = 69 testes).
+6. Inicie npm.cmd run dev, acesse /admin, use a secao Vincular vacinas.
+
+Nao precisa executar comandos de escrita SQL nem recriar tabelas.
+O backend usa so o esquema esperado. A associacao requer fonte HTTPS e data.
+Ao associar vacina a unidade, isso nao significa estoque disponivel.
