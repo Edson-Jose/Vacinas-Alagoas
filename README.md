@@ -308,9 +308,3 @@ No navegador, confira a página pública, `/admin`, o login/logout, o cadastro/e
 ## 13. Documentação complementar
 
 Consulte [DOCUMENTACAO_ARQUITETURA.md](DOCUMENTACAO_ARQUITETURA.md) para detalhes sobre camadas, fluxos, autenticação, modelagem e decisões técnicas.
-#   V a c i n a s - A l a g o a s  
- #   V a c i n a s - A l a g o a s  
- #   V a c i n a s - A l a g o a s  
- #   V a c i n a s - A l a g o a s  
- #   V a c i n a s - A l a g o a s  
- 
